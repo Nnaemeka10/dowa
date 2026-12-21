@@ -13,6 +13,8 @@ export interface YtDlpFormat {
   protocol?: string;
   url?: string;
   http_headers?: Record<string, string>;
+  language?: string | null;
+  format_note?: string | null;
 }
 
 export interface YtDlpInfo {
@@ -25,6 +27,7 @@ export interface YtDlpInfo {
   formats?: YtDlpFormat[];
   url?: string;
   ext?: string;
+  language?: string | null;
 }
 
 export interface RunOptions {
@@ -113,7 +116,7 @@ export async function downloadMerged(
 /** Generic selector used for force_proxy and as a retry when explicit IDs expire. */
 export function fallbackFormatSpec(cap: number | null): string {
   const h = cap === null ? "" : `[height<=${cap}]`;
-  return `bv*${h}[vcodec^=avc1]+ba[acodec^=mp4a]/bv*${h}+ba/b${h}`;
+  return `bv*${h}[vcodec^=avc1]+ba[acodec^=mp4a][language^=en]/bv*${h}[vcodec^=avc1]+ba[acodec^=mp4a]/bv*${h}+ba[language^=en]/bv*${h}+ba/b${h}`;
 }
 
 export type FormatDecision =
@@ -136,6 +139,15 @@ const codecRank = (f: YtDlpFormat): number => {
   return 3;
 };
 const audioRank = (f: YtDlpFormat): number => ((f.acodec ?? "").startsWith("mp4a") ? 0 : 1);
+const languageRank = (f: YtDlpFormat, defaultLang?: string | null): number => {
+  const lang = (f.language ?? "").toLowerCase();
+  const note = (f.format_note ?? "").toLowerCase();
+
+  if (!lang) return 1;
+  if (lang.startsWith("en") || note.includes("original")) return 0;
+  if (defaultLang && lang.startsWith(defaultLang.toLowerCase())) return 1;
+  return 2;
+};
 
 /**
  * Quality policy (agreed defaults): best ≤ cap, fall downward, never up.
@@ -167,7 +179,12 @@ export function chooseFormat(info: YtDlpInfo, cap: number | null): FormatDecisio
   const audios = formats.filter(
     (f) => !hasVideo(f) && hasAudio(f) && (f.ext === "m4a" || f.ext === "webm"),
   );
-  audios.sort((a, b) => audioRank(a) - audioRank(b) || bitrateOf(b) - bitrateOf(a));
+  audios.sort(
+    (a, b) =>
+      languageRank(a, info.language) - languageRank(b, info.language) ||
+      audioRank(a) - audioRank(b) ||
+      bitrateOf(b) - bitrateOf(a),
+  );
   const bestAudio = audios[0];
 
   // Some generic extractors return one direct URL with no formats array.

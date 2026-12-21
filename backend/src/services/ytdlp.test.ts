@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { chooseFormat, classifyYtDlpError, type YtDlpFormat } from "./ytdlp.js";
+import {
+  chooseFormat,
+  classifyYtDlpError,
+  fallbackFormatSpec,
+  type YtDlpFormat,
+} from "./ytdlp.js";
 
 const f = (over: Partial<YtDlpFormat>): YtDlpFormat => ({
   format_id: "x",
@@ -49,6 +54,58 @@ describe("chooseFormat", () => {
     if (decision?.kind === "proxy") expect(decision.formatSpec).toBe("137+140");
   });
 
+  it("prefers English audio over an earlier-listed dubbed track", () => {
+    const decision = chooseFormat(
+      {
+        formats: [
+          f({ format_id: "137", height: 1080, acodec: "none" }),
+          f({ format_id: "140-de", ext: "m4a", vcodec: "none", language: "de", tbr: 128 }),
+          f({ format_id: "140-en", ext: "m4a", vcodec: "none", language: "en", tbr: 128 }),
+        ],
+      },
+      null,
+    );
+    expect(decision?.kind).toBe("proxy");
+    if (decision?.kind === "proxy") expect(decision.audio.format_id).toBe("140-en");
+  });
+
+  it("prefers the video's native language over other dubbed tracks", () => {
+    const decision = chooseFormat(
+      {
+        language: "de",
+        formats: [
+          f({ format_id: "137", height: 1080, acodec: "none" }),
+          f({ format_id: "140-fr", ext: "m4a", vcodec: "none", language: "fr" }),
+          f({ format_id: "140-de", ext: "m4a", vcodec: "none", language: "de" }),
+        ],
+      },
+      null,
+    );
+    expect(decision?.kind).toBe("proxy");
+    if (decision?.kind === "proxy") expect(decision.audio.format_id).toBe("140-de");
+  });
+
+  it("prefers an explicitly marked original track", () => {
+    const decision = chooseFormat(
+      {
+        formats: [
+          f({ format_id: "137", height: 1080, acodec: "none" }),
+          f({ format_id: "140-de", ext: "m4a", vcodec: "none", language: "de" }),
+          f({
+            format_id: "140-original",
+            ext: "m4a",
+            vcodec: "none",
+            language: "fr",
+            format_note: "Original",
+          }),
+        ],
+      },
+      null,
+    );
+    expect(decision?.kind).toBe("proxy");
+    if (decision?.kind === "proxy") expect(decision.audio.format_id).toBe("140-original");
+  });
+
   it("uses progressive 720p when the cap excludes taller DASH streams", () => {
     const decision = chooseFormat(
       {
@@ -81,5 +138,13 @@ describe("chooseFormat", () => {
 
   it("returns null for HLS-only content (not a plain MP4 byte stream)", () => {
     expect(chooseFormat({ formats: [f({ protocol: "m3u8_native" })] }, null)).toBeNull();
+  });
+});
+
+describe("fallbackFormatSpec", () => {
+  it("tries English audio before generic audio, preserving the height cap", () => {
+    expect(fallbackFormatSpec(720)).toBe(
+      "bv*[height<=720][vcodec^=avc1]+ba[acodec^=mp4a][language^=en]/bv*[height<=720][vcodec^=avc1]+ba[acodec^=mp4a]/bv*[height<=720]+ba[language^=en]/bv*[height<=720]+ba/b[height<=720]",
+    );
   });
 });
