@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dowa</string>
+    <string name="channel_downloads_name">Downloads</string>
+    <string name="channel_downloads_description">Video download progress and results</string>
+
+    <string name="folder_card_title">Destination folder</string>
+    <string name="folder_not_selected">No folder selected yet — pick one to enable downloads</string>
+    <string name="folder_select">Select folder</string>
+    <string name="folder_change">Change folder</string>
+    <string name="folder_saved">Folder saved</string>
+    <string name="folder_error">Could not persist folder access</string>
+
+    <string name="battery_title">Battery optimization is on</string>
+    <string name="battery_body">Android may stop background downloads. Exempt Dowa, and enable Autostart in your phone manager (ColorOS/MIUI).</string>
+    <string name="battery_fix">Fix</string>
+
+    <string name="server_title">Server settings</string>
+    <string name="server_url_label">Server base URL</string>
+    <string name="server_url_hint">USB: http://localhost:3000 · LAN: http://192.168.x.x:3000</string>
+    <string name="api_key_label">API key</string>
+    <string name="show">Show</string>
+    <string name="hide">Hide</string>
+    <string name="quality_label">Preferred quality</string>
+    <string name="save">Save</string>
+    <string name="test_connection">Test connection</string>
+    <string name="settings_saved">Server settings saved</string>
+    <string name="invalid_url">Invalid server URL</string>
+    <string name="connection_ok">Connected · yt-dlp %1$s</string>
+    <string name="connection_degraded">Server reachable, but yt-dlp is missing (degraded)</string>
+
+    <string name="history_title">History</string>
+    <string name="history_empty">No downloads yet.\nShare a video link to Dowa from any app.</string>
+    <string name="clear_completed">Clear completed</string>
+    <string name="remove_entry">Remove from history</string>
+    <string name="open">Open</string>
+    <string name="retry">Retry</string>
+
+    <string name="status_queued">Queued</string>
+    <string name="status_extracting">Fetching link</string>
+    <string name="status_downloading">Downloading</string>
+    <string name="status_completed">Completed</string>
+    <string name="status_failed">Failed</string>
+
+    <string name="pending_title">Link ready</string>
+    <string name="pending_body">Finish setup and the download starts automatically.</string>
+
+    <string name="no_player">No video player found</string>
+    <string name="download_started">Download started</string>
+    <string name="already_queue">Already in queue</string>
+    <string name="finish_setup">Finish setup first</string>
+    <string name="start_failed">Could not start download</string>
+    <string name="mode_proxy">via server</string>
+    <string name="delete_done">Removed from history</string>
+    <string name="cleared_done">Completed entries cleared</string>
+</resources>

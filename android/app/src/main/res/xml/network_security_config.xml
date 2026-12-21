@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cleartext permitted globally: the server may be plain HTTP on your LAN
+  (adb reverse / 192.168.x.x), and some CDN direct URLs are http://.
+  On a VPS, always use https:// so the API key is never sent in the clear.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

@@ -1,0 +1,33 @@
+package com.dowa.app.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Amber fallback palette (used when dynamic color is unavailable, i.e. < Android 12)
+val AmberPrimary = Color(0xFF8B5000)
+val AmberPrimaryContainer = Color(0xFFFFDCBE)
+val AmberOnPrimaryContainer = Color(0xFF2D1600)
+val AmberSecondary = Color(0xFF725A42)
+val AmberSecondaryContainer = Color(0xFFFFDCBE)
+val AmberOnSecondaryContainer = Color(0xFF291806)
+val AmberTertiaryContainer = Color(0xFFDDE7C0)
+val AmberOnTertiaryContainer = Color(0xFF161F06)
+val WarmBackground = Color(0xFFFFFBFE)
+val WarmOnSurface = Color(0xFF201A17)
+val WarmSurfaceVariant = Color(0xFFF3DFD1)
+val WarmOnSurfaceVariant = Color(0xFF52443B)
+val WarmOutline = Color(0xFF85736B)
+
+val AmberPrimaryDark = Color(0xFFFFB870)
+val AmberOnPrimaryDark = Color(0xFF4A2800)
+val AmberPrimaryContainerDark = Color(0xFF6A3C00)
+val AmberSecondaryDark = Color(0xFFE0C1A3)
+val AmberOnSecondaryDark = Color(0xFF402D17)
+val AmberSecondaryContainerDark = Color(0xFF58432C)
+val AmberOnSecondaryContainerDark = Color(0xFFFFDCBE)
+val AmberTertiaryContainerDark = Color(0xFF404A29)
+val AmberOnTertiaryContainerDark = Color(0xFFDDE7C0)
+val WarmBackgroundDark = Color(0xFF141218)
+val WarmOnSurfaceDark = Color(0xFFEDE0D9)
+val WarmSurfaceVariantDark = Color(0xFF52443B)
+val WarmOnSurfaceVariantDark = Color(0xFFD7C2B5)
+val WarmOutlineDark = Color(0xFF9F8D83)

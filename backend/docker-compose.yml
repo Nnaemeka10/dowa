@@ -1,0 +1,37 @@
+services:
+  dowa-backend:
+    build: .
+    image: dowa-backend:latest
+    container_name: dowa-backend
+    restart: unless-stopped
+    init: true
+
+    # LAN / USB testing: reachable at http://<mint-pc-ip>:3000 and via
+    # `adb reverse tcp:3000 tcp:3000`. On a VPS, change to "127.0.0.1:3000:3000"
+    # and put Caddy/nginx in front (see README → VPS migration).
+    ports:
+      - "3000:3000"
+
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      TEMP_DIR: /app/tmp
+      COOKIES_DIR: /app/cookies
+      # SKIP_YTDLP_UPDATE: "true"   # uncomment for instant offline restarts
+
+    volumes:
+      # Your burner/Playwright cron drops cookies*.txt here — picked up live.
+      - ./cookies:/app/cookies
+      # Merged proxy-mode files; named volume survives image rebuilds and is
+      # orphan-swept on boot by the temp store.
+      - dowa-tmp:/app/tmp
+
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 1g
+    pids_limit: 512
+
+volumes:
+  dowa-tmp:
